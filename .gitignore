@@ -1,0 +1,10 @@
+node_modules/
+.output/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.react-doctor-report.json
+.omo
+.tanstack/
+.idea

@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "react-perf", "import", "promise", "unicorn"],
+  "jsPlugins": [{ "name": "react-doctor", "specifier": "oxlint-plugin-react-doctor" }],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "warn",
+    "perf": "warn"
+  },
+  "rules": {
+    "no-console": "off",
+    "no-underscore-dangle": ["error", { "allow": ["_tag"] }],
+    "max-lines-per-function": "off",
+    "max-classes-per-file": "off",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "react/jsx-no-useless-fragment": "error",
+    "react/jsx-key": "error",
+    "react/react-in-jsx-scope": "off",
+    "react-perf/jsx-no-new-function-as-prop": "off",
+    "react-perf/jsx-no-new-array-as-prop": "off",
+    "react-perf/jsx-no-new-object-as-prop": "off",
+    "react/jsx-no-constructed-context-values": "off",
+    "react-perf/jsx-no-jsx-as-prop": "off",
+    "react/react-compiler": "error",
+    "import/max-dependencies": "off",
+    "unicorn/no-null": "off"
+  },
+  "ignorePatterns": [
+    ".output/**",
+    ".omo/**",
+    "coverage/**",
+    "dist/**",
+    "node_modules/**",
+    "src/routeTree.gen.ts",
+    ".agents"
+  ]
+}

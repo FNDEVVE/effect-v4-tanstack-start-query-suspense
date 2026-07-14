@@ -1,0 +1,93 @@
+{
+  "lsp": {
+    "effect-tsgo": {
+      "binary": {
+        "arguments": ["--lsp", "--stdio"],
+        "path": "./node_modules/.bin/tsc"
+      }
+    },
+    "oxlint": {
+      "initialization_options": {
+        "settings": {
+          "disableNestedConfig": false,
+          "fixKind": "safe_fix",
+          "run": "onType",
+          "typeAware": true,
+          "unusedDisableDirectives": "deny"
+        }
+      }
+    },
+    "oxfmt": {
+      "initialization_options": {
+        "settings": {
+          "configPath": null,
+          "flags": {},
+          "fmt.configPath": null,
+          "fmt.experimental": true,
+          "run": "onSave",
+          "typeAware": false,
+          "unusedDisableDirectives": false
+        }
+      }
+    }
+  },
+  "languages": {
+    "JSON": {
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.fixAll.oxc": true,
+        "source.organizeImports.oxc": true
+      },
+      "formatter": [
+        {
+          "language_server": {
+            "name": "oxfmt"
+          }
+        }
+      ]
+    },
+    "Markdown": {
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.fixAll.oxc": true,
+        "source.organizeImports.oxc": true
+      },
+      "formatter": [
+        {
+          "language_server": {
+            "name": "oxfmt"
+          }
+        }
+      ]
+    },
+    "TypeScript": {
+      "inlay_hints": {
+        "enabled": true
+      },
+      "language_servers": [
+        "effect-tsgo",
+        "oxfmt",
+        "oxlint",
+        "!vtsls",
+        "!typescript-language-server",
+        "!tsc",
+        "!eslint",
+        "!prettier",
+        "!tailwindcss-language-server",
+        "..."
+      ],
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.fixAll.oxc": true,
+        "source.organizeImports.oxc": true
+      },
+      "formatter": [
+        {
+          "language_server": {
+            "name": "oxfmt"
+          }
+        }
+      ]
+    }
+  }
+}
